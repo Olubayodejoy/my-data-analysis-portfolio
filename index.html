@@ -84,7 +84,37 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center py-[130px]">
+     <!-- Hero Section -->
+<section id="home" class="min-h-screen gradient-bg flex items-center justify-center py-[80px]">
+    <div class="text-center text-white px-6">
+        <div class="hero-content">
+            <img src="./assets/joy.jpg" 
+                 alt="Joy Olubayode" 
+                 class="w-[230px] h-[230px] rounded-full mx-auto mb-8 object-cover border-4 border-white shadow-2xl">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Joy Olubayode</h1>
+            <div class="text-xl md:text-2xl mb-8 h-8">
+                <span id="typed-text" class="typing-animation"></span>
+            </div>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
+                <!-- Passionate Data Scientist with 1+ years of experience turning data into actionable insights and building AI solutions that make a difference. -->
+            </p>
+            <div class="flex justify-center space-x-4 mb-12">
+                <button class="bg-white text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-download mr-2"></i>Download CV
+                </button>
+                <button onclick="window.location.href='mailto:jolubayode@gmail.com'"
+                    class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-envelope mr-2"></i>Get In Touch
+                </button>
+            </div>
+            <!-- Arrow moved inside hero-content and after buttons -->
+            <div class="animate-bounce mt-8">
+                <i class="fas fa-chevron-down text-white text-2xl"></i>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- <section id="home" class="min-h-screen gradient-bg flex items-center justify-center py-[130px]">
         <div class="text-center text-white px-6">
             <div class="hero-content">
                 <img src="./assets/joy.jpg" 
@@ -95,7 +125,7 @@
                     <span id="typed-text" class="typing-animation"></span>
                 </div>
                 <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
-                    <!-- Passionate Data Scientist with 1+ years of experience turning data into actionable insights and building AI solutions that make a difference. -->
+                  
                 </p>
                 <div class="flex justify-center space-x-4">
                     <button class="bg-white text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
@@ -111,7 +141,7 @@
         <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 animate-bounce">
             <i class="fas fa-chevron-down text-white text-2xl"></i>
         </div>
-    </section>
+    </section> -->
 
     <!-- About Section -->
     <section id="about" class="py-20 bg-white">
@@ -268,53 +298,102 @@
     </section>
 
     <!-- Experience Section -->
+    <!-- Experience Section - EvidenceCodes Style with Icons & Purple Accents -->
     <section id="experience" class="py-20 bg-white">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="text-4xl font-bold text-gray-800 mb-4">Experience</h2>
                 <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
             </div>
-            <div class="max-w-3xl mx-auto">
-                <div class="relative">
-                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 to-purple-600"></div>
-                    
-                    <div class="experience-item mb-12 ml-12">
-                        <div class="absolute -left-10 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                            <i class="fas fa-briefcase text-white text-sm"></i>
-                        </div>
-                        <div class="bg-gray-50 p-6 rounded-xl">
-                            <div class="flex flex-wrap justify-between items-start mb-3">
-                                <h3 class="text-xl font-semibold text-gray-800">Data Science Intern</h3>
-                                <span class="text-blue-600 font-medium">May 2025 - Present</span>
-                            </div>
-                            <p class="text-gray-600 mb-3">The Hive Incubator</p>
-                            <p class="text-gray-700 leading-relaxed">
-                                Developed predictive models for customer behavior analysis, implemented data pipelines for real-time analytics, 
-                                and collaborated with cross-functional teams to deliver data-driven solutions that improved business metrics by 25%.
-                            </p>
-                        </div>
-                    </div>
 
-                    <div class="experience-item mb-12 ml-12">
-                        <div class="absolute -left-10 w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
-                            <i class="fas fa-graduation-cap text-white text-sm"></i>
+            <div class="space-y-12">
+                <!-- Experience Card 1 -->
+                <div class="experience-item border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg hover:border-purple-300 transition-all duration-300 group">
+                    <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">The Hive Incubator</h3>
+                    
+                    <div class="mt-4 space-y-3">
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-lg"></i>
+                            <span class="font-medium">Akure, Nigeria</span>
                         </div>
-                        <div class="bg-gray-50 p-6 rounded-xl">
-                            <div class="flex flex-wrap justify-between items-start mb-3">
-                                <h3 class="text-xl font-semibold text-gray-800">Data Science Intern</h3>
-                                <span class="text-purple-600 font-medium">August 2024 - May 2025</span>
-                            </div>
-                            <p class="text-gray-600 mb-3">JIT Solutions</p>
-                            <p class="text-gray-700 leading-relaxed">
-                                Completed a hands-on Data Science and Machine 
-                                Learning internship, applying data analysis, visualization, 
-                                and supervised ML techniques to real-world projects. Improved 
-                                model performance through effective preprocessing, training, and evaluation, 
-                                and earned a certification in Data Science and Machine Learning.
-                            </p>
+                        
+                        <div class="flex items-center gap-3 text-gray-500">
+                            <i class="fas fa-calendar-alt text-purple-600 text-lg"></i>
+                            <span>May 2025 – Present</span>
                         </div>
                     </div>
+                    
+                    <p class="mt-6 text-xl font-semibold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-briefcase text-purple-600"></i>
+                        Data Science Intern
+                    </p>
+                    
+                    <ul class="mt-5 list-disc list-inside space-y-3 text-gray-700 leading-relaxed marker:text-purple-500">
+                        <li>Developed predictive models for customer behavior analysis using scikit-learn and ensemble techniques.</li>
+                        <li>Designed and implemented end-to-end data pipelines for real-time analytics and reporting.</li>
+                        <li>Collaborated with cross-functional teams to deliver data-driven insights that improved business metrics by 25%.</li>
+                    </ul>
                 </div>
+
+                <!-- Experience Card 2 -->
+                <div class="experience-item border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg hover:border-purple-300 transition-all duration-300 group">
+                    <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">JIT Solutions</h3>
+                    
+                    <div class="mt-4 space-y-3">
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-lg"></i>
+                            <span class="font-medium">Nigeria</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3 text-gray-500">
+                            <i class="fas fa-calendar-alt text-purple-600 text-lg"></i>
+                            <span>May 2025 – October 2025</span>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-6 text-xl font-semibold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-briefcase text-purple-600"></i>
+                        IT Support Intern
+                    </p>
+                    
+                    <ul class="mt-5 list-disc list-inside space-y-3 text-gray-700 leading-relaxed marker:text-purple-500">
+                        <li>Applied supervised and unsupervised machine learning techniques on real-world datasets (regression, classification, clustering).</li>
+                        <li>Performed data cleaning, exploratory data analysis (EDA), and feature engineering with pandas and NumPy.</li>
+                        <li>Created visualizations using Matplotlib and Seaborn to communicate insights to stakeholders.</li>
+                        <li>Earned certification in Data Science and Machine Learning.</li>
+                    </ul>
+                </div>
+
+                <!-- Experience Card 3 -->
+                <div class="experience-item border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg hover:border-purple-300 transition-all duration-300 group">
+                    <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">JIT Solutions</h3>
+                    
+                    <div class="mt-4 space-y-3">
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-map-marker-alt text-purple-600 text-lg"></i>
+                            <span class="font-medium">Nigeria</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3 text-gray-500">
+                            <i class="fas fa-calendar-alt text-purple-600 text-lg"></i>
+                            <span>Aug 2024 – May 2025</span>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-6 text-xl font-semibold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-briefcase text-purple-600"></i>
+                        Data Science & Machine Learning Intern
+                    </p>
+                    
+                    <ul class="mt-5 list-disc list-inside space-y-3 text-gray-700 leading-relaxed marker:text-purple-500">
+                        <li>Applied supervised and unsupervised machine learning techniques on real-world datasets (regression, classification, clustering).</li>
+                        <li>Performed data cleaning, exploratory data analysis (EDA), and feature engineering with pandas and NumPy.</li>
+                        <li>Created visualizations using Matplotlib and Seaborn to communicate insights to stakeholders.</li>
+                        <li>Earned certification in Data Science and Machine Learning.</li>
+                    </ul>
+                </div>
+
+                <!-- Add more cards here when you get new experience -->
             </div>
         </div>
     </section>
@@ -647,6 +726,7 @@
 
         // Add loading animation for ScrollTrigger
         gsap.set("body", {opacity: 1});
+        gsap.set(".hero-content, #about *, #projects *, #experience *, #contact *, .experience-item", {opacity: 1});
     </script>
 </body>
 </html>

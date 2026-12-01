@@ -1,1031 +1,1374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joy Olubayode - Data Scientist & AI Enthusiast</title>
-    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Joy Olubayode — Data Analyst. Explore business intelligence, reporting automation, data visualization and research projects."
+    />
+    <title>Joy Olubayode | Data Analysis Portfolio</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      :root {
+        --blue: #667eea;
+        --purple: #764ba2;
+        --ink: #202536;
+        --muted: #647083;
+        --line: #e4e7ef;
+        --bg: #f7f8fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #a58cff;
+        outline-offset: 4px;
+      }
+      .wrap {
+        width: min(1100px, calc(100% - 48px));
+        margin: auto;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(15px);
+      }
+      .nav-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--purple);
+      }
+      .links {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #535b6d;
+      }
+      .links a:hover {
+        color: var(--purple);
+      }
+      .menu {
+        display: none;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 5px 12px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        border: 1px solid #ffffff24;
+        border-radius: 50%;
+        width: 520px;
+        height: 520px;
+        pointer-events: none;
+      }
+      .hero:before {
+        right: -190px;
+        top: -260px;
+      }
+      .hero:after {
+        bottom: -420px;
+        left: -70px;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 70px;
+        padding: 100px 0 104px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 76px);
+        line-height: 1.06;
+        margin: 16px 0 10px;
+        letter-spacing: -3px;
+      }
+      .hero h2 {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 500;
+        margin: 0 0 20px;
+        color: #eeeaff;
+      }
+      .hero p {
+        max-width: 580px;
+        font-size: 17px;
+        color: #f1edff;
+        margin: 0 0 30px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 23px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        border: 1px solid transparent;
+        transition: transform 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn-white {
+        background: white;
+        color: #604dac;
+      }
+      .btn-outline {
+        border-color: #ffffff80;
+        color: white;
+      }
+      .btn-dark {
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: white;
+      }
+      .hero-panel {
+        background: #ffffff16;
+        border: 1px solid #ffffff45;
+        border-radius: 24px;
+        padding: 28px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 24px 60px #39245a25;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+      .avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 2px solid #ffffff85;
+        overflow: hidden;
+        background: #fff;
+        color: #6550ac;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 24px;
+        position: relative;
+      }
+      .avatar img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .profile strong {
+        display: block;
+        font-size: 19px;
+      }
+      .profile small {
+        color: #f0eaff;
+      }
+      .mini-chart {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        height: 155px;
+        border-bottom: 1px solid #ffffff65;
+        padding: 0 12px;
+      }
+      .mini-chart i {
+        flex: 1;
+        height: var(--h);
+        background: linear-gradient(#fff, #ffffff5e);
+        border-radius: 5px 5px 0 0;
+      }
+      .panel-caption {
+        font-size: 12px;
+        color: #eeeaff;
+        margin-top: 8px;
+      }
+      .tool-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 21px;
+      }
+      .tool-row span {
+        font-size: 12px;
+        background: #ffffff24;
+        border: 1px solid #ffffff35;
+        border-radius: 20px;
+        padding: 4px 10px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .section-white {
+        background: white;
+      }
+      .heading {
+        text-align: center;
+        margin-bottom: 42px;
+      }
+      .heading .eyebrow {
+        color: #7359ae;
+      }
+      .heading h2 {
+        font-size: 36px;
+        letter-spacing: -1.3px;
+        line-height: 1.2;
+        margin: 9px 0 14px;
+      }
+      .heading p {
+        margin: auto;
+        max-width: 650px;
+        color: var(--muted);
+      }
+      .accent {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--blue), var(--purple));
+        margin: 16px auto;
+        border-radius: 8px;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .about p {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .about h3 {
+        font-size: 25px;
+        line-height: 1.35;
+        margin: 0 0 16px;
+      }
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        font-size: 12px;
+        background: #eeebfd;
+        color: #5e46a4;
+        border-radius: 20px;
+        padding: 5px 11px;
+        font-weight: 650;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .stat {
+        background: linear-gradient(135deg, #f0f2ff, #f8f2fe);
+        border: 1px solid #e9e3fb;
+        border-radius: 13px;
+        padding: 22px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 25px;
+        color: #6d52b3;
+        line-height: 1.2;
+      }
+      .stat span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .skill,
+      .project,
+      .experience {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px #303a6410;
+      }
+      .skill {
+        padding: 24px;
+      }
+      .skill h3,
+      .project h3 {
+        margin: 8px 0 10px;
+        line-height: 1.35;
+      }
+      .skill p,
+      .project p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 16px;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 45px;
+        height: 45px;
+        background: #f1edff;
+        color: #7256b5;
+        border-radius: 11px;
+        font-weight: 800;
+        font-size: 20px;
+      }
+      .filter {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0 0 30px;
+      }
+      .filter button {
+        border: 1px solid #dedeea;
+        background: white;
+        color: #5e6272;
+        border-radius: 24px;
+        padding: 8px 15px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .filter button[aria-pressed="true"] {
+        background: #6d55b6;
+        color: white;
+        border-color: #6d55b6;
+      }
+      .project {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .project:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px #303a6418;
+      }
+      .project[hidden] {
+        display: none;
+      }
+      .project-art {
+        height: 154px;
+        background: var(--art, #f0eafd);
+        padding: 19px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 13px;
+      }
+      .chart-board {
+        width: 100%;
+        height: 111px;
+        background: white;
+        border-radius: 8px;
+        padding: 12px;
+        box-shadow: 0 8px 20px #182c4320;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 12px;
+        align-items: center;
+      }
+      .chart-board .numbers {
+        display: grid;
+        gap: 7px;
+      }
+      .numbers i {
+        height: 15px;
+        background: var(--art);
+        border-radius: 4px;
+      }
+      .bars {
+        display: flex;
+        gap: 6px;
+        height: 75px;
+        align-items: end;
+        border-bottom: 1px solid #d7dce8;
+      }
+      .bars i {
+        display: block;
+        flex: 1;
+        height: var(--h);
+        background: var(--chart, #7159b1);
+        border-radius: 3px 3px 0 0;
+      }
+      .project-body {
+        padding: 23px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .status {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 800;
+        color: #7055ac;
+      }
+      .project-body .pill-list {
+        margin-top: auto;
+      }
+      .project details {
+        margin-top: 18px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .project summary {
+        color: #6a53ad;
+        cursor: pointer;
+        font-weight: 750;
+      }
+      .project details p {
+        font-size: 13px;
+        margin: 10px 0 0;
+      }
+      .experience {
+        padding: 25px 28px;
+        border-left: 5px solid var(--blue);
+        margin-bottom: 16px;
+      }
+      .experience h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .experience .role {
+        font-weight: 650;
+        color: #6d52b3;
+        margin: 4px 0;
+      }
+      .experience p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+      .experience-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .experience-top small {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .education {
+        background: linear-gradient(135deg, #f1edff, #f7f8ff);
+        border: 1px solid #e8e3f7;
+        border-radius: 15px;
+        padding: 29px;
+        text-align: center;
+      }
+      .education h3 {
+        font-size: 24px;
+        margin: 0;
+      }
+      .education p {
+        color: var(--muted);
+        margin: 8px 0;
+      }
+      .contact-box {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 40px;
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .contact-box h3 {
+        font-size: 25px;
+        margin: 0 0 8px;
+      }
+      .contact-box p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .contact-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .contact-links a {
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 650;
+        color: #6750ad;
+      }
+      .contact-links a:hover {
+        background: #f0eaff;
+      }
+      .footer {
+        background: #25243a;
+        color: #e2dff1;
+        padding: 30px 0;
+        font-size: 13px;
+      }
+      .footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .footer a {
+        color: white;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        margin: 22px 0 0;
+      }
+      @media (max-width: 850px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding: 75px 0;
+        }
+        .hero-panel {
+          max-width: 480px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .contact-box {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .links {
+          gap: 16px;
+        }
+      }
+      @media (max-width: 590px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+        .nav-inner {
+          height: 60px;
+        }
+        .menu {
+          display: block;
+        }
+        .links {
+          display: none;
+          position: absolute;
+          top: 60px;
+          left: 0;
+          right: 0;
+          background: white;
+          padding: 18px 24px;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .links.open {
+          display: flex;
+        }
+        .hero-grid {
+          padding: 60px 0;
+        }
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+        .section {
+          padding: 57px 0;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .heading h2 {
+          font-size: 30px;
+        }
+        .experience-top {
+          display: block;
+        }
+        .contact-box {
+          padding: 25px;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .stat {
+          padding: 16px;
+        }
+        .hero-panel {
+          padding: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
         * {
-            font-family: 'Inter', sans-serif;
+          transition: none !important;
         }
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .hero-grid {
+        padding: 40px 0;
+        gap: 48px;
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .hero-portrait {
+        display: block;
+        width: min(100%, 300px);
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 20px;
+        margin: auto;
+        border: 3px solid #ffffffa0;
+        box-shadow: 0 20px 45px #39245a35;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 5vw, 64px);
+      }
+      .hero h2 {
+        margin-bottom: 14px;
+      }
+      .hero p {
+        margin-bottom: 22px;
+      }
+      .original-contact {
+        max-width: 896px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .original-contact h3 {
+        font-size: 24px;
+        margin: 0 0 24px;
+      }
+      .contact-entry {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .contact-entry .contact-icon {
+        flex: 0 0 48px;
+        height: 48px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: #dbeafe;
+        color: #2563eb;
+        font-size: 20px;
+      }
+      .contact-entry:nth-of-type(2) .contact-icon {
+        background: #dcfce7;
+        color: #16a34a;
+      }
+      .contact-entry:nth-of-type(3) .contact-icon {
+        background: #f3e8ff;
+        color: #9333ea;
+      }
+      .contact-entry p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .contact-entry a {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .social-icons {
+        display: flex;
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .social-icons a {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        font-size: 20px;
+      }
+      .social-icons a:nth-child(2) {
+        background: #1f2937;
+      }
+      .social-icons a:nth-child(3) {
+        background: #60a5fa;
+      }
+      .original-contact form {
+        display: grid;
+        gap: 24px;
+      }
+      .original-contact label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .original-contact input,
+      .original-contact textarea {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        background: white;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font: inherit;
+        color: var(--ink);
+      }
+      .original-contact textarea {
+        resize: vertical;
+      }
+      .original-contact button {
+        width: 100%;
+        border: 0;
+        font-size: 16px;
+      }
+      .contact-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+      @media (max-width: 850px) {
+        .hero-grid {
+          gap: 24px;
+          padding: 34px 0;
         }
-        .glass-effect {
-            backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+        .hero-portrait {
+          width: min(100%, 220px);
         }
-        .skill-tag {
-            transition: all 0.3s ease;
+        .original-contact {
+          gap: 24px;
         }
-        .skill-tag:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      }
+      @media (max-width: 590px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          padding: 28px 0;
+          text-align: center;
         }
-        .project-card {
-            transition: all 0.4s ease;
+        .hero-portrait {
+          grid-row: 1;
+          width: 164px;
+          aspect-ratio: 1;
+          border-radius: 50%;
         }
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        .hero-grid .actions {
+          justify-content: center;
         }
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
+        .original-contact {
+          grid-template-columns: 1fr;
         }
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            background-color: #667eea;
-            transition: all 0.3s ease;
+      }
+      .hero-portrait {
+        height: auto;
+      }
+
+      #project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      #projects {
+        padding: 48px 0;
+      }
+      #projects .heading {
+        margin-bottom: 24px;
+      }
+      #project-grid .project-body {
+        padding: 15px;
+      }
+      #project-grid .project h3 {
+        font-size: 17px;
+        margin: 6px 0 8px;
+      }
+      #project-grid .project p {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      #project-grid .project details {
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+      .project-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0eafd;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+      }
+      .project-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .repo-link {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+        color: #6750ad;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .repo-link:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 850px) {
+        #project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .nav-link:hover:after {
-            width: 100%;
-            left: 0;
+      }
+      @media (max-width: 590px) {
+        #project-grid {
+          grid-template-columns: 1fr;
         }
-        .typing-animation {
-            border-right: 2px solid #667eea;
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            0%, 50% { border-color: transparent; }
-            51%, 100% { border-color: #667eea; }
-        }
+      }
     </style>
-</head>
-<body class="bg-gray-50">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-effect">
-        <div class="max-w-6xl mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-xl font-bold text-white">Joy Olubayode</div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link text-white hover:text-blue-200">Home</a>
-                    <a href="#about" class="nav-link text-white hover:text-blue-200">About</a>
-                    <a href="#projects" class="nav-link text-white hover:text-blue-200">Projects</a>
-                    <a href="#experience" class="nav-link text-white hover:text-blue-200">Experience</a>
-                    <a href="#contact" class="nav-link text-white hover:text-blue-200">Contact</a>
-                </div>
-                <button class="md:hidden text-white">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#home">
+          Joy
+          <span>.</span>
+          Olubayode
+        </a>
+        <button
+          class="menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
         </div>
+      </div>
     </nav>
-
-    <!-- Hero Section -->
-     <!-- Hero Section -->
-<section id="home" class="min-h-screen gradient-bg flex items-center justify-center py-[80px]">
-    <div class="text-center text-white px-6">
-        <div class="hero-content">
-            <img src="./assets/joy.jpg" 
-                 alt="Joy Olubayode" 
-                 class="w-[230px] h-[230px] rounded-full mx-auto mb-8 object-cover border-4 border-white shadow-2xl">
-            <h1 class="text-5xl md:text-7xl font-bold mb-4">Joy Olubayode</h1>
-            <div class="text-xl md:text-2xl mb-8 h-8">
-                <span id="typed-text" class="typing-animation"></span>
-            </div>
-            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
-                <!-- Passionate Data Scientist with 1+ years of experience turning data into actionable insights and building AI solutions that make a difference. -->
+    <main>
+      <section id="home" class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">Data analysis portfolio</div>
+            <h1>Joy Olubayode</h1>
+            <h2>Data Analyst &amp; Business Intelligence Enthusiast</h2>
+            <p>
+              I transform raw data into clear insights, meaningful dashboards
+              and practical recommendations that support informed business
+              decisions.
             </p>
-            <div class="flex justify-center space-x-4 mb-12">
-                <button class="bg-white text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
-                    <i class="fas fa-download mr-2"></i>Download CV
-                </button>
-                <button onclick="window.location.href='mailto:jolubayode@gmail.com'"
-                    class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300 transform hover:scale-105">
-                    <i class="fas fa-envelope mr-2"></i>Get In Touch
-                </button>
+            <div class="actions">
+              <a class="btn btn-white" href="#projects">
+                Explore my projects →
+              </a>
+              <a class="btn btn-outline" href="#contact">Get in touch</a>
             </div>
-            <!-- Arrow moved inside hero-content and after buttons -->
-            <div class="animate-bounce mt-8">
-                <i class="fas fa-chevron-down text-white text-2xl"></i>
-            </div>
+          </div>
+          <img
+            class="hero-portrait"
+            src="assets/joy.jpg"
+            alt="Joy Olubayode"
+            width="796"
+            height="1034"
+          />
         </div>
-    </div>
-</section>
-    <!-- <section id="home" class="min-h-screen gradient-bg flex items-center justify-center py-[130px]">
-        <div class="text-center text-white px-6">
-            <div class="hero-content">
-                <img src="./assets/joy.jpg" 
-                     alt="Joy Olubayode" 
-                     class="w-[230px] h-[230px] rounded-full mx-auto mb-8 object-cover border-4 border-white shadow-2xl">
-                <h1 class="text-5xl md:text-7xl font-bold mb-4">Joy Olubayode</h1>
-                <div class="text-xl md:text-2xl mb-8 h-8">
-                    <span id="typed-text" class="typing-animation"></span>
-                </div>
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
-                  
+      </section>
+      <section id="about" class="section section-white">
+        <div class="wrap">
+          <div class="heading">
+            <div class="eyebrow">Who I am</div>
+            <h2>About Me</h2>
+            <div class="accent"></div>
+          </div>
+          <div class="about">
+            <div>
+              <h3>I am passionate about making data useful.</h3>
+              <p>
+                I am a Computer Science graduate with a background in data
+                science, business analytics and digital performance analysis. I
+                enjoy investigating business questions, cleaning and organizing
+                messy datasets, discovering trends, and communicating findings
+                in a way that makes sense to stakeholders.
+              </p>
+              <p>
+                My work combines spreadsheet automation, SQL, Python, and
+                dashboard design. I focus on understanding the problem,
+                validating the data and turning the results into actionable
+                recommendations.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Data Cleaning</span>
+                <span class="pill">Exploratory Analysis</span>
+                <span class="pill">Data Storytelling</span>
+                <span class="pill">Business Intelligence</span>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <strong>Excel</strong>
+                <span>Reporting &amp; dashboards</span>
+              </div>
+              <div class="stat">
+                <strong>SQL</strong>
+                <span>Database analysis</span>
+              </div>
+              <div class="stat">
+                <strong>Python</strong>
+                <span>Exploratory data analysis</span>
+              </div>
+              <div class="stat">
+                <strong>Power BI</strong>
+                <span>Business intelligence</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="section">
+        <div class="wrap">
+          <div class="heading">
+            <div class="eyebrow">My toolkit</div>
+            <h2>Skills &amp; Expertise</h2>
+            <div class="accent"></div>
+            <p>
+              Tools and techniques I use to move from raw records to
+              decision-ready information.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="skill">
+              <div class="icon">▦</div>
+              <h3>Microsoft Excel</h3>
+              <p>
+                Interactive dashboards, pivot tables, slicers, formulas,
+                conditional formatting and VBA report automation.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Pivot Tables</span>
+                <span class="pill">VBA</span>
+                <span class="pill">Charts</span>
+              </div>
+            </article>
+            <article class="skill">
+              <div class="icon">SQL</div>
+              <h3>Database Analysis</h3>
+              <p>
+                Querying, filtering, joining and aggregating structured data to
+                answer business questions.
+              </p>
+              <div class="pill-list">
+                <span class="pill">SQL</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">SQLite</span>
+              </div>
+            </article>
+            <article class="skill">
+              <div class="icon">◫</div>
+              <h3>Business Intelligence</h3>
+              <p>
+                Dashboard planning, KPI selection, visual storytelling and
+                stakeholder reporting.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Power BI</span>
+                <span class="pill">KPI Reporting</span>
+              </div>
+            </article>
+            <article class="skill">
+              <div class="icon">Py</div>
+              <h3>Python &amp; Data Analysis</h3>
+              <p>
+                Data preparation, statistical summaries, exploratory analysis
+                and reproducible notebooks.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Pandas</span>
+                <span class="pill">NumPy</span>
+                <span class="pill">Jupyter</span>
+              </div>
+            </article>
+            <article class="skill">
+              <div class="icon">↗</div>
+              <h3>Data Visualization</h3>
+              <p>
+                Clear charts that communicate distributions, relationships,
+                comparisons and trends.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Matplotlib</span>
+                <span class="pill">Seaborn</span>
+              </div>
+            </article>
+            <article class="skill">
+              <div class="icon">◎</div>
+              <h3>Digital Analytics</h3>
+              <p>
+                Website performance measurement, SEO auditing and interpretation
+                of user engagement data.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Google Analytics</span>
+                <span class="pill">Search Console</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="projects" class="section section-white">
+        <div class="wrap">
+          <div class="heading">
+            <div class="eyebrow">Selected work</div>
+            <h2>Featured Projects</h2>
+            <div class="accent"></div>
+            <p>
+              Completed projects in business reporting and customer operations.
+            </p>
+          </div>
+          <div class="grid" id="project-grid">
+            <article class="project" data-category="excel">
+              <a
+                class="project-image"
+                href="assets/projects/customer-support-dashboard.jpg"
+                target="_blank"
+                rel="noopener"
+              >
+                <img
+                  src="assets/projects/customer-support-dashboard.jpg"
+                  alt="Customer Support Ticket Tracker"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-body">
+                <span class="status">Operations analytics · Completed</span>
+                <h3>Customer Support Ticket Tracker</h3>
+                <p>
+                  Interactive Excel reporting to monitor ticket volumes, ticket
+                  statuses and customer support performance.
                 </p>
-                <div class="flex justify-center space-x-4">
-                    <button class="bg-white text-gray-800 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
-                        <i class="fas fa-download mr-2"></i>Download CV
-                    </button>
-                    <button onclick="window.location.href='mailto:jolubayode@gmail.com'"
-                        class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300 transform hover:scale-105">
-                        <i class="fas fa-envelope mr-2"></i>Get In Touch
-                    </button>
+                <div class="pill-list">
+                  <span class="pill">Excel</span>
+                  <span class="pill">Dashboard</span>
+                  <span class="pill">Pivot Tables</span>
                 </div>
-            </div>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    Designed a structured ticket tracker and dashboard with
+                    summarized operational metrics, charts and filtering
+                    controls to support a clearer overview of support activity.
+                  </p>
+                </details>
+                <a
+                  class="repo-link"
+                  href="https://github.com/Olubayodejoy/Customer-Support-Ticket-Tracker"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  View Repository ↗
+                </a>
+              </div>
+            </article>
+            <article class="project" data-category="excel">
+              <a
+                class="project-image"
+                href="assets/projects/sales-dashboard.jpg"
+                target="_blank"
+                rel="noopener"
+              >
+                <img
+                  src="assets/projects/sales-dashboard.jpg"
+                  alt="Sales Performance Dashboard"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-body">
+                <span class="status">Sales analytics · Completed</span>
+                <h3>Sales Report Automation</h3>
+                <p>
+                  Automated sales reporting and dashboard analysis for
+                  monitoring sales performance and product trends.
+                </p>
+                <div class="pill-list">
+                  <span class="pill">Excel</span>
+                  <span class="pill">VBA</span>
+                  <span class="pill">Reporting</span>
+                </div>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    Organized transactional sales data into reusable summaries,
+                    built pivot-based visualizations and used automation to
+                    simplify report generation.
+                  </p>
+                </details>
+                <a
+                  class="repo-link"
+                  href="https://github.com/Olubayodejoy/sales-report-automation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  View Repository ↗
+                </a>
+              </div>
+            </article>
+            <!-- Add future completed project cards here.
+                 Copy an article and update its image, description and repo. -->
+          </div>
         </div>
-        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <i class="fas fa-chevron-down text-white text-2xl"></i>
+      </section>
+      <section id="experience" class="section">
+        <div class="wrap">
+          <div class="heading">
+            <div class="eyebrow">Professional background</div>
+            <h2>Experience</h2>
+            <div class="accent"></div>
+          </div>
+          <article class="experience">
+            <div class="experience-top">
+              <h3>Jowis Studio</h3>
+              <small>2025–2026 · Akure, Nigeria</small>
+            </div>
+            <div class="role">Data Science &amp; Digital Analytics Intern</div>
+            <p>
+              Worked with data cleaning, exploratory analysis, reporting,
+              application development and website performance measurement.
+              Applied Google Analytics and Search Console to monitor digital
+              activity and identify improvement opportunities.
+            </p>
+          </article>
+          <article class="experience">
+            <div class="experience-top">
+              <h3>JIT Solutions</h3>
+              <small>2024 · Nigeria</small>
+            </div>
+            <div class="role">Data Science &amp; Machine Learning Intern</div>
+            <p>
+              Prepared datasets, carried out exploratory analysis, developed
+              statistical and machine learning workflows, and communicated
+              patterns using Python visualizations.
+            </p>
+          </article>
+          <article class="experience">
+            <div class="experience-top">
+              <h3>The Hive Incubator</h3>
+              <small>2025 · Akure, Nigeria</small>
+            </div>
+            <div class="role">IT Support Intern</div>
+            <p>
+              Supported office technology, productivity tools, troubleshooting
+              and operational activities in a startup environment.
+            </p>
+          </article>
+          <div class="education">
+            <div class="eyebrow" style="color: #7055ac">Education</div>
+            <h3>B.Sc. Computer Science</h3>
+            <p>Elizade University · Ilara-Mokin, Nigeria · 2022–2026</p>
+          </div>
         </div>
-    </section> -->
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="about-text">
-                    
-                    <p class="text-gray-600 mb-6 leading-relaxed">
-                        I turn raw, messy data into decisions that move the needle. I build fast, clean, production-ready machine learning models and interactive tools that deliver clear, actionable insights not just predictions. Proficient in Python, scikit-learn, pandas, NumPy, XGBoost, and Streamlit, I excel at feature engineering, handling imbalanced data, model evaluation, and deriving meaningful insights from complex datasets.
-                    </p>
-                    <p class="text-gray-600 mb-8 leading-relaxed">
-                        Beyond code, I specialize in crafting executive-ready reports that translate technical findings into business language for confident decision-making. My SEO optimization and Google Analytics experience connects data work to revenue, traffic, conversions, and user growth. Obsessed with readable code, the right metrics (F1 over accuracy), and effective communication.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fab fa-python mr-2"></i>Python
-                        </span>
-                        <span class="skill-tag bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-chart-bar mr-2"></i>NumPy
-                        </span>
-                        <span class="skill-tag bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-table mr-2"></i>Pandas
-                        </span>
-                        <span class="skill-tag bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-brain mr-2"></i>Scikit-Learn
-                        </span>
-                        <span class="skill-tag bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-robot mr-2"></i>CSS
-                        </span>
-                        <span class="skill-tag bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-database mr-2"></i>SQL
-                        </span>
-                        <span class="skill-tag bg-pink-100 text-pink-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fab fa-html5 mr-2"></i>HTML
-                        </span>
-                        <span class="skill-tag bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fab fa-css3-alt mr-2"></i>SEO
-                        </span>
-                        <span class="skill-tag bg-teal-100 text-teal-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-chart-line mr-2"></i>Seaborn
-                        </span>
-                        <span class="skill-tag bg-cyan-100 text-cyan-800 px-4 py-2 rounded-full text-sm font-medium">
-                            <i class="fas fa-chart-area mr-2"></i>Matplotlib
-                        </span>
-                    </div>
+      </section>
+      <section id="contact" class="section">
+        <div class="wrap">
+          <div class="heading">
+            <h2>Get In Touch</h2>
+            <div class="accent"></div>
+            <p>
+              I'm always interested in discussing new opportunities and
+              collaborations. Let's connect!
+            </p>
+          </div>
+          <div class="original-contact">
+            <div>
+              <h3>Let's Talk</h3>
+              <div class="contact-entry">
+                <span class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </span>
+                <div>
+                  <p>Email</p>
+                  <a href="mailto:jolubayode@gmail.com">jolubayode@gmail.com</a>
                 </div>
-                <div class="about-stats">
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="text-center p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl">
-                            <div class="text-3xl font-bold text-gray-800 mb-2">1+</div>
-                            <div class="text-gray-600">Years Experience</div>
-                        </div>
-                        <div class="text-center p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">
-                            <div class="text-3xl font-bold text-gray-800 mb-2">Real-World</div>
-                            <div class="text-gray-600">Projects Completed</div>
-                        </div>
-                        <div class="text-center p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl">
-                            <div class="text-3xl font-bold text-gray-800 mb-2">10+</div>
-                            <div class="text-gray-600">Tech Skills</div>
-                        </div>
-                        <div class="text-center p-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl">
-                            <div class="text-3xl font-bold text-gray-800 mb-2">100%</div>
-                            <div class="text-gray-600">Dedication</div>
-                        </div>
-                    </div>
+              </div>
+              <div class="contact-entry">
+                <span class="contact-icon"><i class="fas fa-phone"></i></span>
+                <div>
+                  <p>Phone</p>
+                  <a href="tel:+2349030057611">+234 90 3005 7611</a>
                 </div>
+              </div>
+              <div class="contact-entry">
+                <span class="contact-icon">
+                  <i class="fab fa-linkedin"></i>
+                </span>
+                <div>
+                  <p>LinkedIn</p>
+                  <a
+                    href="https://www.linkedin.com/in/joy-olubayode-9bb075332/"
+                  >
+                    linkedin.com/in/joy-olubayode-9bb075332/
+                  </a>
+                </div>
+              </div>
+              <div class="social-icons">
+                <a
+                  href="https://www.linkedin.com/in/joy-olubayode-9bb075332/"
+                  aria-label="LinkedIn"
+                >
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/Olubayodejoy" aria-label="GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
             </div>
+            <form id="contact-form">
+              <div>
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" required />
+              </div>
+              <div>
+                <label for="contact-email">Email</label>
+                <input id="contact-email" type="email" name="email" required />
+              </div>
+              <div>
+                <label for="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+              <button class="btn btn-dark" type="submit">
+                <i class="fas fa-paper-plane" style="margin-right: 8px"></i>
+                Send Message
+              </button>
+              <p class="contact-hint">
+                Opens your email app to send the message.
+              </p>
+            </form>
+          </div>
         </div>
-    </section>
-
-    <!-- Skills & Expertise Section - Inspired by EvidenceCodes Style -->
-    <!-- Skills & Expertise Section - EvidenceCodes Style (3 Cards per Row with Short Intro) -->
-    <section class="py-20 bg-white">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills & Expertise</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6"></div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Skill Card 1 - Programming & Frameworks -->
-                <div class="bg-gray-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fab fa-python text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Programming & Web Frameworks</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Python (Advanced)
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            SQL
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Flask
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Django
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            HTML/CSS
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skill Card - Data Analysis (Ready to Add) -->
-                <div class="bg-gray-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-chart-bar text-green-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Data Analysis</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Exploratory Data Analysis (EDA)
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Data Cleaning & Preprocessing
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Feature Engineering
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Insight Derivation & Reporting
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Statistical Analysis
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skill Card 2 - Data Science Core -->
-                <div class="bg-gray-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-brain text-purple-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Data Science & Machine Learning</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Pandas & NumPy
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Scikit-Learn
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Supervised & Unsupervised Learning
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Insight Derivation & Feature Engineering
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Model Evaluation & Deployment
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skill Card 3 - Visualization & Deployment -->
-                <div class="bg-gray-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-chart-area text-teal-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Visualization & Deployment</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Matplotlib & Seaborn
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Streamlit
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Git & GitHub
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Vercel & Cloud Deployment
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skill Card 4 - Analytics & SEO -->
-                <div class="bg-gray-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mr-4">
-                            <i class="fas fa-search text-pink-600 text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Digital Analytics & SEO</h3>
-                    </div>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Google Analytics
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Google Search Console
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            Keyword Research
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-check text-purple-600"></i>
-                            On-Page & Technical SEO
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Add more cards if needed -->
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Projects Section -->
-    <!-- Projects Section - EvidenceCodes Style with Diabetes Project Added -->
-    <!-- Projects Section - EvidenceCodes Style with Pagination Added -->
-    <section id="projects" class="py-20 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-4"></div>
-                <p class="text-gray-600 max-w-2xl mx-auto">Here are some of my recent projects that showcase my skills in data science, machine learning, and web deployment.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Your 4 project cards go here (I kept them exactly as in the last version) -->
-                <!-- Project Card 1 - Customer Churn Prediction -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-500">
-                    <div class="h-56 bg-gradient-to-r from-blue-400 to-purple-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-black opacity-10"></div>
-                        <div class="flex items-center justify-center h-full">
-                            <i class="fas fa-chart-line text-white text-6xl opacity-90"></i>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Customer Churn Prediction</h3>
-                        <p class="text-gray-600 mb-5 leading-relaxed">Machine learning model to predict customer churn using ensemble methods and feature engineering techniques.</p>
-                        <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">Python</span>
-                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Scikit-Learn</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">Pandas</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://github.com/Olubayodejoy/your-churn-repo" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-2">
-                                <i class="fab fa-github text-xl"></i> View Code
-                            </a>
-                            <a href="https://your-churn-demo-link" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2">
-                                <i class="fas fa-external-link-alt text-xl"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 2 - Heartwise -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-500">
-                    <div class="h-56 bg-gradient-to-r from-red-400 to-pink-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-black opacity-10"></div>
-                        <div class="flex items-center justify-center h-full">
-                            <i class="fas fa-heartbeat text-white text-6xl opacity-90"></i>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Heartwise - Heart Disease Prediction App</h3>
-                        <p class="text-gray-600 mb-5 leading-relaxed">A machine learning web app that predicts heart disease risk from user health inputs, providing real-time probability scores and risk factor insights.</p>
-                        <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Python</span>
-                            <span class="px-3 py-1 bg-pink-100 text-pink-800 rounded-full text-xs font-medium">Streamlit</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">Scikit-Learn</span>
-                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-medium">Pandas</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://github.com/Olubayodejoy/HeartWise" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-2">
-                                <i class="fab fa-github text-xl"></i> View Code
-                            </a>
-                            <a href="https://heartwise-main.streamlit.app/" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2">
-                                <i class="fas fa-external-link-alt text-xl"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 3 - Loan Eligibility Prediction -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-500">
-                    <div class="h-56 bg-gradient-to-r from-teal-400 to-blue-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-black opacity-10"></div>
-                        <div class="flex items-center justify-center h-full">
-                            <i class="fas fa-hand-holding-usd text-white text-6xl opacity-90"></i>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">NovaTrust Bank - Loan Eligibility Prediction App</h3>
-                        <p class="text-gray-600 mb-5 leading-relaxed">A machine learning web app that predicts loan approval eligibility based on user inputs like income, credit history, education, and other financial factors, providing instant decision insights.</p>
-                        <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-medium">Python</span>
-                            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">Streamlit</span>
-                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-medium">Scikit-Learn</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">Pandas</span>
-                            <span class="px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-xs font-medium">Matplotlib</span>
-                            <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-medium">Seaborn</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://github.com/Olubayodejoy/loan_app" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-2">
-                                <i class="fab fa-github text-xl"></i> View Code
-                            </a>
-                            <a href="https://loanapp-atelr6id5kfcqb7scmhrr9.streamlit.app/" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2">
-                                <i class="fas fa-external-link-alt text-xl"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Card 4 - Diabetes Prediction App -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-3 transition-all duration-500">
-                    <div class="h-56 bg-gradient-to-r from-orange-400 to-red-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-black opacity-10"></div>
-                        <div class="flex items-center justify-center h-full">
-                            <i class="fas fa-vial text-white text-6xl opacity-90"></i>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Diabetes Risk Predictor</h3>
-                        <p class="text-gray-600 mb-5 leading-relaxed">A machine learning web application that predicts diabetes risk based on patient health metrics such as glucose levels, BMI, age, and medical history, delivering instant probability results.</p>
-                        <div class="flex flex-wrap gap-2 mb-5">
-                            <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-xs font-medium">Python</span>
-                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Streamlit</span>
-                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-medium">Scikit-Learn</span>
-                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-medium">Pandas</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <a href="https://github.com/Olubayodejoy/your-diabetes-repo" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-2">
-                                <i class="fab fa-github text-xl"></i> View Code
-                            </a>
-                            <a href="https://your-diabetes-app.streamlit.app/" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2">
-                                <i class="fas fa-external-link-alt text-xl"></i> Live Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section - Fixed Alignment & Consistent Spacing -->
-    <!-- Experience Section - With Left Accent Border -->
-    <!-- Experience Section - Perfectly Centered Cards with Consistent Width -->
-    <!-- Experience Section - Wider Cards, Perfectly Centered -->
-    <section id="experience" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Experience</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
-            </div>
-
-            <!-- Increased width for better text wrapping while staying centered -->
-            <div class="max-w-5xl mx-auto">
-                <div class="space-y-12">
-                    <!-- Card 1 - Jowis Studio (Data Science - Current) -->
-                    <div class="experience-item relative border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 group">
-                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-blue-500 to-purple-600 rounded-l-lg"></div>
-                        
-                        <div class="pl-6">
-                            <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">Jowis Studio</h3>
-                            
-                            <div class="mt-4 space-y-2">
-                                <div class="flex items-center gap-3 text-gray-600">
-                                    <i class="fas fa-map-marker-alt text-purple-600 text-lg w-6"></i>
-                                    <span class="font-medium">Akure, Nigeria</span>
-                                </div>
-                                <div class="flex items-center gap-3 text-gray-500">
-                                    <i class="fas fa-calendar-alt text-purple-600 text-lg w-6"></i>
-                                    <span>2025 – Present</span>
-                                </div>
-                            </div>
-                            
-                            <p class="mt-5 text-xl font-semibold text-gray-800 flex items-center gap-3">
-                                <i class="fas fa-briefcase text-purple-600 text-lg w-6"></i>
-                                Data Science Intern
-                            </p>
-                            
-                            <ul class="mt-4 list-disc list-inside space-y-2 text-gray-700 leading-relaxed marker:text-purple-500">
-                                
-                                <li>Led end-to-end development of a predictive healthcare application using scikit-learn, XGBoost, and Streamlit.</li>
-                                <li>Built and tuned classification models on imbalanced medical datasets, achieving strong F1-scores for real-time risk assessment.</li>
-                                <li>Designed and deployed a trust/finance prediction tool with ensemble methods and feature engineering.</li>
-                                <li>Engineered full data pipelines for ingestion, cleaning, EDA, and model deployment to enhance operational efficiency.</li>
-                                <li>Conducted exploratory analysis and model evaluation (precision-recall, ROC-AUC); delivered actionable insights and executive-ready reports that informed product strategy.</li>
-                                        
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 - Jowis Studio (SEO & Digital Marketing) -->
-                    <div class="experience-item relative border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 group">
-                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-blue-500 to-purple-600 rounded-l-lg"></div>
-                        
-                        <div class="pl-6">
-                            <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">Jowis Studio</h3>
-                            
-                            <div class="mt-4 space-y-2">
-                                <div class="flex items-center gap-3 text-gray-600">
-                                    <i class="fas fa-map-marker-alt text-purple-600 text-lg w-6"></i>
-                                    <span class="font-medium">Akure, Nigeria</span>
-                                </div>
-                                <div class="flex items-center gap-3 text-gray-500">
-                                    <i class="fas fa-calendar-alt text-purple-600 text-lg w-6"></i>
-                                    <span>2025</span>
-                                </div>
-                            </div>
-                            
-                            <p class="mt-5 text-xl font-semibold text-gray-800 flex items-center gap-3">
-                                <i class="fas fa-briefcase text-purple-600 text-lg w-6"></i>
-                                SEO & Digital Marketing Intern
-                            </p>
-                            
-                            <ul class="mt-4 list-disc list-inside space-y-2 text-gray-700 leading-relaxed marker:text-purple-500">
-                                <li>Conducted comprehensive SEO audits and optimizations for two company websites (Jowis Studio and Alles Charis), achieving scores of 100/100 and 94/100 on technical SEO benchmarks.</li>
-                                <li>Implemented on-page and technical SEO improvements including meta tags, robots.txt configuration, site speed optimization, and mobile responsiveness enhancements.</li>
-                                <li>Performed keyword research, content optimization, and internal linking strategies to improve search visibility and organic traffic potential.</li>
-                                <li>Managed social media content creation (TikTok videos using CapCut), resulting in significant follower growth and increased brand engagement.</li>
-                                <li>Applied Google Analytics and Search Console to track performance, identify opportunities, and report on SEO progress.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Card 3 - The Hive Incubator -->
-                    <div class="experience-item relative border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 group">
-                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-blue-500 to-purple-600 rounded-l-lg"></div>
-                        
-                        <div class="pl-6">
-                            <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">The Hive Incubator</h3>
-                            
-                            <div class="mt-4 space-y-2">
-                                <div class="flex items-center gap-3 text-gray-600">
-                                    <i class="fas fa-map-marker-alt text-purple-600 text-lg w-6"></i>
-                                    <span class="font-medium">Akure, Nigeria</span>
-                                </div>
-                                <div class="flex items-center gap-3 text-gray-500">
-                                    <i class="fas fa-calendar-alt text-purple-600 text-lg w-6"></i>
-                                    <span>2025</span>
-                                </div>
-                            </div>
-                            
-                            <p class="mt-5 text-xl font-semibold text-gray-800 flex items-center gap-3">
-                                <i class="fas fa-briefcase text-purple-600 text-lg w-6"></i>
-                                IT Support Intern
-                            </p>
-                            
-                            <ul class="mt-4 list-disc list-inside space-y-2 text-gray-700 leading-relaxed marker:text-purple-500">
-                                <li>Provided daily IT support to staff and incubated startups, troubleshooting hardware, software, and network issues.</li>
-                                <li>Set up and maintained user accounts, email systems, and office productivity tools (Google Workspace, Microsoft Office).</li>
-                                <li>Assisted with technical setup for events, workshops, and startup demos (Wi-Fi, projectors, Zoom/Meet configurations).</li>
-                                <li>Managed basic system maintenance, software updates, and inventory tracking for office devices.</li>
-                                <li>Resolved user queries promptly, improving team productivity and ensuring smooth operations in a fast-paced incubator environment.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Card 4 - JIT Solutions -->
-                    <div class="experience-item relative border border-gray-200 rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 group">
-                        <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-blue-500 to-purple-600 rounded-l-lg"></div>
-                        
-                        <div class="pl-6">
-                            <h3 class="text-3xl font-bold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">JIT Solutions</h3>
-                            
-                            <div class="mt-4 space-y-2">
-                                <div class="flex items-center gap-3 text-gray-600">
-                                    <i class="fas fa-map-marker-alt text-purple-600 text-lg w-6"></i>
-                                    <span class="font-medium">Nigeria</span>
-                                </div>
-                                <div class="flex items-center gap-3 text-gray-500">
-                                    <i class="fas fa-calendar-alt text-purple-600 text-lg w-6"></i>
-                                    <span>2024 – 2025</span>
-                                </div>
-                            </div>
-                            
-                            <p class="mt-5 text-xl font-semibold text-gray-800 flex items-center gap-3">
-                                <i class="fas fa-briefcase text-purple-600 text-lg w-6"></i>
-                                Data Science & Machine Learning Intern
-                            </p>
-                            
-                            <ul class="mt-4 list-disc list-inside space-y-2 text-gray-700 leading-relaxed marker:text-purple-500">
-                                <li>Kicked off my Data Science and Machine Learning journey.</li>
-                                <li>Applied supervised and unsupervised techniques on real-world datasets.</li>
-                                <li>Built regression, classification, and clustering models from scratch.</li>
-                                <li>Performed comprehensive data cleaning and exploratory data analysis (EDA).</li>
-                                <li>Conducted feature engineering using pandas and NumPy to prepare high-quality datasets.</li>
-                                <li>Created clear, impactful visualizations with Matplotlib and Seaborn to communicate key insights and patterns.</li>
-                                <li>Earned formal certification in Data Science and Machine Learning, solidifying a strong foundation in end-to-end ML workflows.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section - EvidenceCodes Style -->
-    <!-- Education Section - Reduced Header Height -->
-    <section class="py-20 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Education</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
-            </div>
-
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                    <!-- Reduced header height from h-48 to h-32 -->
-                    <div class="h-32 bg-gradient-to-r from-blue-400 to-purple-500 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-black opacity-10"></div>
-                        <i class="fas fa-graduation-cap text-white text-5xl opacity-90"></i>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">B.Sc. Computer Science</h3>
-                        <p class="text-xl text-purple-600 font-medium mb-3">Elizade University, Ilara-Mokin</p>
-                        <p class="text-gray-600 mb-4">Ondo State, Nigeria • 2022 – 2026</p>
-                        <p class="text-gray-700 leading-relaxed">
-                            Currently pursuing a Bachelor of Science in Computer Science with a strong focus on data structures, algorithms, software engineering, and machine learning fundamentals. Building a solid theoretical foundation alongside practical projects in data science and web development.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
-                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-4"></div>
-                <p class="text-gray-600 max-w-2xl mx-auto">I'm always interested in discussing new opportunities and collaborations. Let's connect!</p>
-            </div>
-            <div class="max-w-4xl mx-auto">
-                <div class="grid md:grid-cols-2 gap-12">
-                    <div class="contact-info">
-                        <h3 class="text-2xl font-semibold text-gray-800 mb-6">Let's Talk</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                                    <i class="fas fa-envelope text-blue-600"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-600">Email</p>
-                                    <p class="text-gray-800 font-medium">jolubayode@email.com</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4">
-                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                                    <i class="fas fa-phone text-green-600"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-600">Phone</p>
-                                    <p class="text-gray-800 font-medium">+234 90 3005 7611</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4">
-                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                                    <i class="fab fa-linkedin text-purple-600"></i>
-                                </div>
-                                <div>
-                                    <p class="text-gray-600">LinkedIn</p>
-                                    <p class="text-gray-800 font-medium">linkedin.com/in/joy-olubayode-9bb075332/</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-8">
-                            <div class="flex space-x-4">
-                                <a href="https://www.linkedin.com/in/joy-olubayode-9bb075332/" 
-                                    class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition-colors">
-                                    <i class="fab fa-linkedin"></i>
-                                </a>
-                                <a href="https://github.com/Olubayodejoy" 
-                                    class="w-12 h-12 bg-gray-800 text-white rounded-lg flex items-center justify-center hover:bg-gray-900 transition-colors">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="#" class="w-12 h-12 bg-blue-400 text-white rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
-                                    <i class="fab fa-twitter"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-form">
-                        <form class="space-y-6">
-                            <div>
-                                <label class="block text-gray-700 font-medium mb-2">Name</label>
-                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
-                            </div>
-                            <div>
-                                <label class="block text-gray-700 font-medium mb-2">Email</label>
-                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300">
-                            </div>
-                            <div>
-                                <label class="block text-gray-700 font-medium mb-2">Message</label>
-                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"></textarea>
-                            </div>
-                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-paper-plane mr-2"></i>Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center">
-                <h3 class="text-2xl font-bold mb-4">Joy Olubayode</h3>
-                <p class="text-gray-400 mb-6">Data Scientist & AI Enthusiast</p>
-                <div class="flex justify-center space-x-6 mb-8">
-                    <a href="https://www.linkedin.com/in/joy-olubayode-9bb075332/" 
-                       class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fab fa-linkedin text-xl"></i>
-                    </a>
-                    <a href="https://github.com/Olubayodejoy" 
-                        class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fab fa-twitter text-xl"></i>
-                    </a>
-                    <a href="mailto:jolubayode@gmail.com" 
-                        class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fas fa-envelope text-xl"></i>
-                    </a>
-                </div>
-                <div class="border-t border-gray-800 pt-8">
-                    <p class="text-gray-400">© 2025 Joy Olubayode. All rights reserved.</p>
-                </div>
-            </div>
-        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <span>© 2026 Joy Olubayode · Data Analysis Portfolio</span>
+        <a
+          href="https://joyolubayode.netlify.app/"
+          target="_blank"
+          rel="noopener"
+        >
+          Explore my data science portfolio ↗
+        </a>
+      </div>
     </footer>
-
     <script>
-        // Initialize GSAP animations
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Hero section typing animation
-        const texts = ["Data Scientist", "AI Enthusiast", "Problem Solver", "Innovation Driver"];
-        let textIndex = 0;
-        let charIndex = 0;
-        const typedTextElement = document.getElementById('typed-text');
-
-        function typeText() {
-            if (charIndex < texts[textIndex].length) {
-                typedTextElement.textContent += texts[textIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(typeText, 100);
-            } else {
-                setTimeout(eraseText, 2000);
-            }
-        }
-
-        function eraseText() {
-            if (charIndex > 0) {
-                typedTextElement.textContent = texts[textIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(eraseText, 50);
-            } else {
-                textIndex = (textIndex + 1) % texts.length;
-                setTimeout(typeText, 500);
-            }
-        }
-
-        // Start typing animation
-        setTimeout(typeText, 1000);
-
-        // Hero content animation
-        gsap.set(".hero-content", {opacity: 0, y: 50});
-        gsap.to(".hero-content", {
-            duration: 1.5,
-            opacity: 1,
-            y: 0,
-            ease: "power3.out",
-            delay: 0.5
+      document
+        .querySelector("#contact-form")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          const subject = encodeURIComponent(
+            "Portfolio enquiry from " + data.get("name"),
+          );
+          const body = encodeURIComponent(
+            data.get("message") +
+              "\n\nFrom: " +
+              data.get("name") +
+              " (" +
+              data.get("email") +
+              ")",
+          );
+          window.location.href =
+            "mailto:jolubayode@gmail.com?subject=" + subject + "&body=" + body;
         });
-
-        // Section animations
-        // About section
-        gsap.from("#about .max-w-6xl > *", {
-            scrollTrigger: {
-                trigger: "#about",
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
-
-        // Projects section
-        gsap.from("#projects .max-w-6xl > *", {
-            scrollTrigger: {
-                trigger: "#projects",
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
-
-        // Experience section
-        gsap.from("#experience .max-w-6xl > *", {
-            scrollTrigger: {
-                trigger: "#experience",
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
-
-        // Contact section
-        gsap.from("#contact .max-w-6xl > *", {
-            scrollTrigger: {
-                trigger: "#contact",
-                start: "top 80%",
-                end: "bottom 20%",
-                toggleActions: "play none none reverse"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 50,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
-
-        // Skill tags animation
-        gsap.from(".skill-tag", {
-            scrollTrigger: {
-                trigger: ".about-text",
-                start: "top 70%"
-            },
-            duration: 0.8,
-            opacity: 0,
-            scale: 0.8,
-            stagger: 0.1,
-            ease: "back.out(1.7)"
-        });
-
-        // Project cards animation
-        gsap.from(".project-card", {
-            scrollTrigger: {
-                trigger: "#projects",
-                start: "top 70%"
-            },
-            duration: 1,
-            opacity: 0,
-            y: 80,
-            stagger: 0.2,
-            ease: "power3.out"
-        });
-
-        // Experience items animation
-        gsap.from(".experience-item", {
-            scrollTrigger: {
-                trigger: "#experience",
-                start: "top 70%"
-            },
-            duration: 1,
-            opacity: 0,
-            x: -50,
-            stagger: 0.3,
-            ease: "power3.out"
-        });
-
-        // Contact section animation
-        gsap.from(".contact-info", {
-            scrollTrigger: {
-                trigger: "#contact",
-                start: "top 70%"
-            },
-            duration: 1,
-            opacity: 0,
-            x: -50,
-            ease: "power3.out"
-        });
-
-        gsap.from(".contact-form", {
-            scrollTrigger: {
-                trigger: "#contact",
-                start: "top 70%"
-            },
-            duration: 1,
-            opacity: 0,
-            x: 50,
-            ease: "power3.out"
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 100) {
-                nav.style.background = 'rgba(102, 126, 234, 0.95)';
-            } else {
-                nav.style.background = 'rgba(255, 255, 255, 0.1)';
-            }
-        });
-
-        // Form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Simple form validation and success message
-            const button = this.querySelector('button[type="submit"]');
-            const originalText = button.innerHTML;
-            
-            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
-            button.disabled = true;
-            
-            setTimeout(() => {
-                button.innerHTML = '<i class="fas fa-check mr-2"></i>Message Sent!';
-                button.classList.add('bg-green-600');
-                
-                setTimeout(() => {
-                    button.innerHTML = originalText;
-                    button.disabled = false;
-                    button.classList.remove('bg-green-600');
-                    this.reset();
-                }, 2000);
-            }, 1500);
-        });
-
-        // Add loading animation for ScrollTrigger
-        gsap.set("body", {opacity: 1});
-        gsap.set(".hero-content, #about *, #projects *, #experience *, #contact *, .experience-item", {opacity: 1});
+      const menu = document.querySelector(".menu"),
+        links = document.querySelector(".links");
+      menu.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        menu.setAttribute("aria-expanded", String(open));
+      });
+      links.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          links.classList.remove("open");
+          menu.setAttribute("aria-expanded", "false");
+        }),
+      );
     </script>
-</body>
+  </body>
 </html>

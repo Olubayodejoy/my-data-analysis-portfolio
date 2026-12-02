@@ -865,6 +865,40 @@
         height: 100%;
         object-fit: contain;
       }
+      .logistics-preview {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 16px 20px;
+        background: #f1edfb;
+        color: #40316d;
+      }
+      .logistics-preview strong {
+        font-size: 13px;
+        text-align: center;
+      }
+      .logistics-stat {
+        display: grid;
+        grid-template-columns: 65px 1fr 48px;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+      }
+      .logistics-track {
+        height: 9px;
+        border-radius: 4px;
+        background: #ded6ef;
+      }
+      .logistics-track span {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: #7155b9;
+      }
+      .logistics-preview small {
+        text-align: center;
+        font-size: 10px;
+      }
       .repo-link {
         display: inline-flex;
         gap: 8px;
@@ -1095,7 +1129,7 @@
             <div class="accent"></div>
             <p>
               Completed projects in business reporting, customer operations,
-              education analytics and retail intelligence.
+              education analytics, retail intelligence and logistics.
             </p>
           </div>
           <div class="grid" id="project-grid">
@@ -1268,6 +1302,65 @@
                 <a
                   class="repo-link"
                   href="https://github.com/Olubayodejoy/retail-promotion-loyalty-analysis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  View Repository ↗
+                </a>
+              </div>
+            </article>
+            <article class="project" data-category="sql">
+              <div class="project-image logistics-preview"
+                   role="img"
+                   aria-label="Pickup timing: 70.83% on time, 28.97% early, 0.20% late">
+                <strong>Pickup Window Reliability</strong>
+                <div class="logistics-stat">
+                  <span>On time</span>
+                  <div class="logistics-track">
+                    <span style="width: 70.83%"></span>
+                  </div>
+                  <b>70.83%</b>
+                </div>
+                <div class="logistics-stat">
+                  <span>Early</span>
+                  <div class="logistics-track">
+                    <span style="width: 28.97%"></span>
+                  </div>
+                  <b>28.97%</b>
+                </div>
+                <div class="logistics-stat">
+                  <span>Late</span>
+                  <div class="logistics-track">
+                    <span style="width: 0.20%"></span>
+                  </div>
+                  <b>0.20%</b>
+                </div>
+                <small>261,801 completed pickups · SQL analysis</small>
+              </div>
+              <div class="project-body">
+                <span class="status">Logistics analytics · Completed</span>
+                <h3>Logistics Reliability &amp; Operational Bottleneck Analysis</h3>
+                <p>
+                  SQL analysis of parcel pickup timing, regional reliability
+                  and recurring operational bottlenecks in Jilin, China.
+                </p>
+                <div class="pill-list">
+                  <span class="pill">SQL</span>
+                  <span class="pill">SQLite</span>
+                  <span class="pill">Operations Analytics</span>
+                </div>
+                <details>
+                  <summary>Project details</summary>
+                  <p>
+                    Audited 261,801 completed pickups, compared early and late
+                    deviations against matched monthly benchmarks, and
+                    identified persistent regional exceptions for review.
+                  </p>
+                </details>
+                <a
+                  class="repo-link"
+                  href="https://github.com/Olubayodejoy/logistics-reliability-analysis"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
